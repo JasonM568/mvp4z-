@@ -4201,3 +4201,11 @@ tsc 無錯、vitest 549 passed／2 skipped、next build 成功；正式站實測
 - 使用者指示「模型都以 OpenAI 為主，其他兩家不要使用了」。commit 44d48af：route.ts 第一、二輪策略推演／攻防反證分身改呼叫 `callOpenAI`（角色代號 geminiFengYi／deepseekAttack 保留以接歷史資料）；provider-health 標籤改「（OpenAI）」。三方必到、重試、告警規則不變。
 - 正式站驗收（QA 帳號 qa-council-b1，使用者授權；測後密碼隨機化、entitlement 歸零、audit `qa_prod_e2e_council` 已記）：run caf23fcc-c795-47a0-9ead-5277e56440d4，2026-11-15 05:27:37Z 送出，全程 75.6 秒（11/8 三家版為 132.7 秒），兩輪三家 ok:true（attempts=1），終稿正常，扣 20 點，非備援稿。
 - 遺留：Vercel 的 GEMINI_*／DEEPSEEK_* 變數未刪、callGemini／callDeepSeek 為死碼；先前貼在對話的兩把金鑰建議輪替；三個分身同一模型，獨立校核性較低。
+
+## 2026-12-02 Supabase 組織搬遷檢查
+- 使用者把 Supabase 從 Vercel 管理的 Pro 組織搬到新組織 `Xunfeng-v2`（`xuxyzoogwjjypktulncb`）。給的「專案 ID」實為組織 ID；底下兩個專案：舊 `pvasgmmjrodukudbzuhp`（36 表、39 會員、4 bucket，資料完整＝搬來的）與當天新建的空專案 `hpryvyfgqjfhbvtappkj`（0 表）。
+- 依使用者指示刪除空專案（`supabase projects delete --yes`，已驗證消失）。
+- 新組織為 Free、無 billing partner；舊組織為 Pro。DB 25 MB、儲存 7.7 MB；備份清單為空、PITR 關。
+- Vercel：三個 Supabase 變數為手動設定且仍有效，整合紀錄 xunfeng-v2 已 Uninstalled；登入 API 與首頁實測正常。使用者表明目標是省費用，維持 Free。
+- Supabase MCP 連接器看不到新組織（需使用者重新授權）；改用 CLI 查詢（暫存目錄 link，未改 repo）。
+- 遺留：資料庫備份尚未做；Vercel 帳單未核對；11/15 之前的待辦（清 Gemini／DeepSeek 變數與死碼、金鑰輪替、三分身同模型）仍開著。

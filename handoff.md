@@ -1,6 +1,15 @@
-# Handoff（最新：2026-11-15 報告管線）
+# Handoff（最新：2026-12-02 Supabase 搬遷 ＋ 報告管線）
 
-更新：2026-11-15。上線站 `https://www.xunfeng.tw`，最新部署 `44d48af` Ready。
+更新：2026-12-02。上線站 `https://www.xunfeng.tw`，最新程式部署 `44d48af` Ready。
+
+## 0. Supabase 組織搬遷（2026-12-02，最新）
+
+- Supabase 專案 `xunfeng-v2`（ref `pvasgmmjrodukudbzuhp`，ref 沒變）已從 Vercel 管理的組織 `TJ's projects`（Pro）移到獨立組織 `Xunfeng-v2`（org id `xuxyzoogwjjypktulncb`，**Free 方案**，使用者為省錢刻意如此，不要升級）。
+- 搬遷時多出的空專案 `hpryvyfgqjfhbvtappkj` 已於使用者指示後刪除（刪前確認 0 表／0 會員／0 bucket）。
+- Vercel 端不用改：Production 的三個 Supabase 變數是手動設定（非整合管理），仍有效；Vercel 整合紀錄 `xunfeng-v2` 為 Uninstalled。**不要重新安裝 Supabase 的 Vercel 整合，會覆寫這三個變數。** 搬遷後實測登入 API 與首頁皆正常。
+- CLI：本機 `supabase` 已登入且 repo 連到 `pvasgmmjrodukudbzuhp`，可用 `supabase db query --linked`。Claude 的 Supabase 連接器（MCP）看不到新組織，需使用者到連接器設定重新授權 `Xunfeng-v2` 才能用。
+- 免費方案風險：**無每日備份、無 PITR（備份清單為空）**；閒置一週會被暫停（有真實流量＋每日 provider-health cron，正常不會）；用量 DB 25 MB／儲存 7.7 MB／39 會員，遠低於額度。
+- **待辦：自己匯出資料庫備份（含會員個資，放專案資料夾外、不進 git），並考慮排每週備份。使用者尚未回覆是否要做。** 另請使用者下月核對 Vercel 帳單確認 `xunfeng-v2` 不再計費（我沒看到帳單頁）。
 
 ## 1. 目前狀態（四象問天機報告管線）
 
